@@ -1,0 +1,475 @@
+{
+  "metadata": {
+    "run_timestamp": "2026-09-02 16:36:12",
+    "reference_path": "/Users/adityaagarwal/Library/CloudStorage/OneDrive-NortheasternUniversity/Jupyter Notebook/Machine Learning Algorithms/5 - Model Deployment and MLOps/05 - Drift Detection and Handling/drift_detector/../../../Datasets/Telecom/Telco_Customer_Churn.csv",
+    "current_path": "DEMO MODE (simulated)",
+    "target_column": "Churn",
+    "demo_mode": true,
+    "reference_rows": 5634,
+    "current_rows": 1409,
+    "total_features": 19,
+    "numeric_features": 2,
+    "categorical_features": 17
+  },
+  "features": {
+    "tenure": {
+      "ks_test": {
+        "test_name": "KS Test",
+        "statistic": 0.698261,
+        "p_value": 0.0,
+        "threshold": 0.05,
+        "drift_detected": "True",
+        "severity": "critical",
+        "interpretation": "KS statistic D=0.6983, p=0.0000. Distributions differ significantly."
+      },
+      "psi_test": {
+        "test_name": "PSI",
+        "psi_score": 10.25939,
+        "warning_threshold": 0.1,
+        "critical_threshold": 0.2,
+        "drift_detected": true,
+        "severity": "critical",
+        "interpretation": "PSI=10.2594 \u2014 Significant population shift (Critical)."
+      },
+      "js_divergence": {
+        "test_name": "JS Divergence",
+        "js_score": 0.319426,
+        "threshold": 0.1,
+        "drift_detected": true,
+        "severity": "critical",
+        "interpretation": "JS divergence=0.3194. Distributions are significantly different."
+      },
+      "overall_severity": "critical",
+      "is_numeric": true
+    },
+    "MonthlyCharges": {
+      "ks_test": {
+        "test_name": "KS Test",
+        "statistic": 0.654172,
+        "p_value": 0.0,
+        "threshold": 0.05,
+        "drift_detected": "True",
+        "severity": "critical",
+        "interpretation": "KS statistic D=0.6542, p=0.0000. Distributions differ significantly."
+      },
+      "psi_test": {
+        "test_name": "PSI",
+        "psi_score": 8.433691,
+        "warning_threshold": 0.1,
+        "critical_threshold": 0.2,
+        "drift_detected": true,
+        "severity": "critical",
+        "interpretation": "PSI=8.4337 \u2014 Significant population shift (Critical)."
+      },
+      "js_divergence": {
+        "test_name": "JS Divergence",
+        "js_score": 0.305402,
+        "threshold": 0.1,
+        "drift_detected": true,
+        "severity": "critical",
+        "interpretation": "JS divergence=0.3054. Distributions are significantly different."
+      },
+      "overall_severity": "critical",
+      "is_numeric": true
+    },
+    "gender": {
+      "chi2_test": {
+        "test_name": "Chi-Squared Test",
+        "statistic": 0.376394,
+        "p_value": 0.539539,
+        "degrees_freedom": 1,
+        "threshold": 0.05,
+        "drift_detected": "False",
+        "severity": "stable",
+        "interpretation": "\u03c7\u00b2=0.3764, df=1, p=0.5395. Category proportions are stable."
+      },
+      "js_divergence": {
+        "test_name": "JS Divergence",
+        "js_score": 4.6e-05,
+        "threshold": 0.1,
+        "drift_detected": false,
+        "severity": "stable",
+        "interpretation": "JS divergence=0.0000. Distributions are similar."
+      },
+      "overall_severity": "stable",
+      "is_numeric": false
+    },
+    "SeniorCitizen": {
+      "chi2_test": {
+        "test_name": "Chi-Squared Test",
+        "statistic": 0.232356,
+        "p_value": 0.629782,
+        "degrees_freedom": 1,
+        "threshold": 0.05,
+        "drift_detected": "False",
+        "severity": "stable",
+        "interpretation": "\u03c7\u00b2=0.2324, df=1, p=0.6298. Category proportions are stable."
+      },
+      "js_divergence": {
+        "test_name": "JS Divergence",
+        "js_score": 3.1e-05,
+        "threshold": 0.1,
+        "drift_detected": false,
+        "severity": "stable",
+        "interpretation": "JS divergence=0.0000. Distributions are similar."
+      },
+      "overall_severity": "stable",
+      "is_numeric": false
+    },
+    "Partner": {
+      "chi2_test": {
+        "test_name": "Chi-Squared Test",
+        "statistic": 0.178762,
+        "p_value": 0.672439,
+        "degrees_freedom": 1,
+        "threshold": 0.05,
+        "drift_detected": "False",
+        "severity": "stable",
+        "interpretation": "\u03c7\u00b2=0.1788, df=1, p=0.6724. Category proportions are stable."
+      },
+      "js_divergence": {
+        "test_name": "JS Divergence",
+        "js_score": 2.3e-05,
+        "threshold": 0.1,
+        "drift_detected": false,
+        "severity": "stable",
+        "interpretation": "JS divergence=0.0000. Distributions are similar."
+      },
+      "overall_severity": "stable",
+      "is_numeric": false
+    },
+    "Dependents": {
+      "chi2_test": {
+        "test_name": "Chi-Squared Test",
+        "statistic": 0.296932,
+        "p_value": 0.585812,
+        "degrees_freedom": 1,
+        "threshold": 0.05,
+        "drift_detected": "False",
+        "severity": "stable",
+        "interpretation": "\u03c7\u00b2=0.2969, df=1, p=0.5858. Category proportions are stable."
+      },
+      "js_divergence": {
+        "test_name": "JS Divergence",
+        "js_score": 3.7e-05,
+        "threshold": 0.1,
+        "drift_detected": false,
+        "severity": "stable",
+        "interpretation": "JS divergence=0.0000. Distributions are similar."
+      },
+      "overall_severity": "stable",
+      "is_numeric": false
+    },
+    "PhoneService": {
+      "chi2_test": {
+        "test_name": "Chi-Squared Test",
+        "statistic": 1.698318,
+        "p_value": 0.192508,
+        "degrees_freedom": 1,
+        "threshold": 0.05,
+        "drift_detected": "False",
+        "severity": "stable",
+        "interpretation": "\u03c7\u00b2=1.6983, df=1, p=0.1925. Category proportions are stable."
+      },
+      "js_divergence": {
+        "test_name": "JS Divergence",
+        "js_score": 0.00021,
+        "threshold": 0.1,
+        "drift_detected": false,
+        "severity": "stable",
+        "interpretation": "JS divergence=0.0002. Distributions are similar."
+      },
+      "overall_severity": "stable",
+      "is_numeric": false
+    },
+    "MultipleLines": {
+      "chi2_test": {
+        "test_name": "Chi-Squared Test",
+        "statistic": 3.355241,
+        "p_value": 0.186818,
+        "degrees_freedom": 2,
+        "threshold": 0.05,
+        "drift_detected": "False",
+        "severity": "stable",
+        "interpretation": "\u03c7\u00b2=3.3552, df=2, p=0.1868. Category proportions are stable."
+      },
+      "js_divergence": {
+        "test_name": "JS Divergence",
+        "js_score": 0.000377,
+        "threshold": 0.1,
+        "drift_detected": false,
+        "severity": "stable",
+        "interpretation": "JS divergence=0.0004. Distributions are similar."
+      },
+      "overall_severity": "stable",
+      "is_numeric": false
+    },
+    "InternetService": {
+      "chi2_test": {
+        "test_name": "Chi-Squared Test",
+        "statistic": 0.266889,
+        "p_value": 0.875076,
+        "degrees_freedom": 2,
+        "threshold": 0.05,
+        "drift_detected": "False",
+        "severity": "stable",
+        "interpretation": "\u03c7\u00b2=0.2669, df=2, p=0.8751. Category proportions are stable."
+      },
+      "js_divergence": {
+        "test_name": "JS Divergence",
+        "js_score": 2.9e-05,
+        "threshold": 0.1,
+        "drift_detected": false,
+        "severity": "stable",
+        "interpretation": "JS divergence=0.0000. Distributions are similar."
+      },
+      "overall_severity": "stable",
+      "is_numeric": false
+    },
+    "OnlineSecurity": {
+      "chi2_test": {
+        "test_name": "Chi-Squared Test",
+        "statistic": 0.380999,
+        "p_value": 0.826546,
+        "degrees_freedom": 2,
+        "threshold": 0.05,
+        "drift_detected": "False",
+        "severity": "stable",
+        "interpretation": "\u03c7\u00b2=0.3810, df=2, p=0.8265. Category proportions are stable."
+      },
+      "js_divergence": {
+        "test_name": "JS Divergence",
+        "js_score": 4.2e-05,
+        "threshold": 0.1,
+        "drift_detected": false,
+        "severity": "stable",
+        "interpretation": "JS divergence=0.0000. Distributions are similar."
+      },
+      "overall_severity": "stable",
+      "is_numeric": false
+    },
+    "OnlineBackup": {
+      "chi2_test": {
+        "test_name": "Chi-Squared Test",
+        "statistic": 4.936736,
+        "p_value": 0.084723,
+        "degrees_freedom": 2,
+        "threshold": 0.05,
+        "drift_detected": "False",
+        "severity": "stable",
+        "interpretation": "\u03c7\u00b2=4.9367, df=2, p=0.0847. Category proportions are stable."
+      },
+      "js_divergence": {
+        "test_name": "JS Divergence",
+        "js_score": 0.000554,
+        "threshold": 0.1,
+        "drift_detected": false,
+        "severity": "stable",
+        "interpretation": "JS divergence=0.0006. Distributions are similar."
+      },
+      "overall_severity": "stable",
+      "is_numeric": false
+    },
+    "DeviceProtection": {
+      "chi2_test": {
+        "test_name": "Chi-Squared Test",
+        "statistic": 0.500554,
+        "p_value": 0.778585,
+        "degrees_freedom": 2,
+        "threshold": 0.05,
+        "drift_detected": "False",
+        "severity": "stable",
+        "interpretation": "\u03c7\u00b2=0.5006, df=2, p=0.7786. Category proportions are stable."
+      },
+      "js_divergence": {
+        "test_name": "JS Divergence",
+        "js_score": 5.6e-05,
+        "threshold": 0.1,
+        "drift_detected": false,
+        "severity": "stable",
+        "interpretation": "JS divergence=0.0001. Distributions are similar."
+      },
+      "overall_severity": "stable",
+      "is_numeric": false
+    },
+    "TechSupport": {
+      "chi2_test": {
+        "test_name": "Chi-Squared Test",
+        "statistic": 0.869917,
+        "p_value": 0.647292,
+        "degrees_freedom": 2,
+        "threshold": 0.05,
+        "drift_detected": "False",
+        "severity": "stable",
+        "interpretation": "\u03c7\u00b2=0.8699, df=2, p=0.6473. Category proportions are stable."
+      },
+      "js_divergence": {
+        "test_name": "JS Divergence",
+        "js_score": 9.7e-05,
+        "threshold": 0.1,
+        "drift_detected": false,
+        "severity": "stable",
+        "interpretation": "JS divergence=0.0001. Distributions are similar."
+      },
+      "overall_severity": "stable",
+      "is_numeric": false
+    },
+    "StreamingTV": {
+      "chi2_test": {
+        "test_name": "Chi-Squared Test",
+        "statistic": 3.127298,
+        "p_value": 0.209371,
+        "degrees_freedom": 2,
+        "threshold": 0.05,
+        "drift_detected": "False",
+        "severity": "stable",
+        "interpretation": "\u03c7\u00b2=3.1273, df=2, p=0.2094. Category proportions are stable."
+      },
+      "js_divergence": {
+        "test_name": "JS Divergence",
+        "js_score": 0.000349,
+        "threshold": 0.1,
+        "drift_detected": false,
+        "severity": "stable",
+        "interpretation": "JS divergence=0.0003. Distributions are similar."
+      },
+      "overall_severity": "stable",
+      "is_numeric": false
+    },
+    "StreamingMovies": {
+      "chi2_test": {
+        "test_name": "Chi-Squared Test",
+        "statistic": 1.153165,
+        "p_value": 0.561815,
+        "degrees_freedom": 2,
+        "threshold": 0.05,
+        "drift_detected": "False",
+        "severity": "stable",
+        "interpretation": "\u03c7\u00b2=1.1532, df=2, p=0.5618. Category proportions are stable."
+      },
+      "js_divergence": {
+        "test_name": "JS Divergence",
+        "js_score": 0.000128,
+        "threshold": 0.1,
+        "drift_detected": false,
+        "severity": "stable",
+        "interpretation": "JS divergence=0.0001. Distributions are similar."
+      },
+      "overall_severity": "stable",
+      "is_numeric": false
+    },
+    "Contract": {
+      "chi2_test": {
+        "test_name": "Chi-Squared Test",
+        "statistic": 0.163188,
+        "p_value": 0.921646,
+        "degrees_freedom": 2,
+        "threshold": 0.05,
+        "drift_detected": "False",
+        "severity": "stable",
+        "interpretation": "\u03c7\u00b2=0.1632, df=2, p=0.9216. Category proportions are stable."
+      },
+      "js_divergence": {
+        "test_name": "JS Divergence",
+        "js_score": 1.8e-05,
+        "threshold": 0.1,
+        "drift_detected": false,
+        "severity": "stable",
+        "interpretation": "JS divergence=0.0000. Distributions are similar."
+      },
+      "overall_severity": "stable",
+      "is_numeric": false
+    },
+    "PaperlessBilling": {
+      "chi2_test": {
+        "test_name": "Chi-Squared Test",
+        "statistic": 0.094179,
+        "p_value": 0.75893,
+        "degrees_freedom": 1,
+        "threshold": 0.05,
+        "drift_detected": "False",
+        "severity": "stable",
+        "interpretation": "\u03c7\u00b2=0.0942, df=1, p=0.7589. Category proportions are stable."
+      },
+      "js_divergence": {
+        "test_name": "JS Divergence",
+        "js_score": 1.3e-05,
+        "threshold": 0.1,
+        "drift_detected": false,
+        "severity": "stable",
+        "interpretation": "JS divergence=0.0000. Distributions are similar."
+      },
+      "overall_severity": "stable",
+      "is_numeric": false
+    },
+    "PaymentMethod": {
+      "chi2_test": {
+        "test_name": "Chi-Squared Test",
+        "statistic": 0.453016,
+        "p_value": 0.929085,
+        "degrees_freedom": 3,
+        "threshold": 0.05,
+        "drift_detected": "False",
+        "severity": "stable",
+        "interpretation": "\u03c7\u00b2=0.4530, df=3, p=0.9291. Category proportions are stable."
+      },
+      "js_divergence": {
+        "test_name": "JS Divergence",
+        "js_score": 5.1e-05,
+        "threshold": 0.1,
+        "drift_detected": false,
+        "severity": "stable",
+        "interpretation": "JS divergence=0.0001. Distributions are similar."
+      },
+      "overall_severity": "stable",
+      "is_numeric": false
+    },
+    "TotalCharges": {
+      "chi2_test": {
+        "test_name": "Chi-Squared Test",
+        "statistic": 6565.534823,
+        "p_value": 0.372607,
+        "degrees_freedom": 6529,
+        "threshold": 0.05,
+        "drift_detected": "False",
+        "severity": "stable",
+        "interpretation": "\u03c7\u00b2=6565.5348, df=6529, p=0.3726. Category proportions are stable."
+      },
+      "js_divergence": {
+        "test_name": "JS Divergence",
+        "js_score": 0.65695,
+        "threshold": 0.1,
+        "drift_detected": true,
+        "severity": "critical",
+        "interpretation": "JS divergence=0.6569. Distributions are significantly different."
+      },
+      "overall_severity": "critical",
+      "is_numeric": false
+    }
+  },
+  "multivariate": {
+    "drifted_feature_count": 3,
+    "total_feature_count": 19,
+    "drifted_feature_pct": 0.1579,
+    "severity": "stable",
+    "drifted_features": [
+      "tenure",
+      "MonthlyCharges",
+      "TotalCharges"
+    ]
+  },
+  "concept_drift": {
+    "test_name": "DDM Concept Drift",
+    "error_rate_ref": 0.183706,
+    "error_rate_cur": 0.338538,
+    "error_delta": 0.154832,
+    "z_score": 30.0112,
+    "warning_level": 2.0,
+    "alert_level": 3.0,
+    "drift_detected": true,
+    "severity": "critical",
+    "interpretation": "ALERT: error rate jumped from 0.184 \u2192 0.339 (z=30.01\u03c3). Strong concept drift detected."
+  },
+  "batch_trend": null,
+  "overall_severity": "critical"
+}
