@@ -4,5 +4,8 @@
 			"path": "."
 		}
 	],
-	"settings": {}
+	"settings": {
+		"interactiveWindow.executeWithShiftEnter": true,
+		"interactiveWindow.promptToSaveOnClose": true
+	}
 }
